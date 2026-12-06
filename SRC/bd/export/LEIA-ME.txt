@@ -1,0 +1,1 @@
+Coloque aqui os arquivos exportados do Firestore (Console → Firestore → Importar/Exportar → Exportar).

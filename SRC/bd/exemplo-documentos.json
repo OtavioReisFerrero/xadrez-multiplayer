@@ -1,0 +1,33 @@
+{
+  "users": {
+    "Xy7uQ2mPpLd9aB3cR1sT": {
+      "name": "Rainha Veloz",
+      "email": "rainhaveloz@xadrez.demo",
+      "score": 360,
+      "wins": 18,
+      "losses": 9,
+      "draws": 1,
+      "createdAt": "2026-12-01T14:32:10Z"
+    }
+  },
+  "games": {
+    "k3JdQp81ZsW0aLmN2vYb": {
+      "whiteId": "Xy7uQ2mPpLd9aB3cR1sT",
+      "whiteName": "Rainha Veloz",
+      "blackId": "Ab12Cd34Ef56Gh78Ij90",
+      "blackName": "Torre Firme",
+      "players": ["Xy7uQ2mPpLd9aB3cR1sT", "Ab12Cd34Ef56Gh78Ij90"],
+      "status": "active",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "turn": "w",
+      "moves": ["e4", "e5", "Nf3", "Nc6"],
+      "lastMove": { "from": "b8", "to": "c6" },
+      "result": null,
+      "endReason": null,
+      "winnerId": null,
+      "statsApplied": {},
+      "createdAt": "2026-12-05T20:10:00Z",
+      "updatedAt": "2026-12-05T20:14:31Z"
+    }
+  }
+}
