@@ -20,6 +20,8 @@ export const authStyles = StyleSheet.create({
     fontSize: 16,
     color: arcade.text,
   },
+  linkBtn: { alignSelf: 'flex-end', paddingVertical: 4 },
+  linkText: { color: arcade.yellow, fontSize: 13, fontWeight: '700', textDecorationLine: 'underline' },
   btn: { paddingVertical: 15, borderRadius: 10, alignItems: 'center', marginTop: 8 },
   primary: { backgroundColor: arcade.neon },
   primaryText: { color: '#111', fontFamily: arcade.mono, fontWeight: '900', fontSize: 16, letterSpacing: 1 },

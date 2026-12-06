@@ -54,6 +54,7 @@ afogamento, empate por repetição/material insuficiente/50 lances). A promoçã
 |------|---------|--------|
 | Autenticação | `SRC/app/login.js` | Login com e-mail e senha (Firebase Auth) |
 | Cadastro | `SRC/app/register.js` | Nome de jogador, e-mail e senha (apenas os campos necessários) |
+| Esqueci minha senha | `SRC/app/forgot.js` | Envia e-mail de redefinição de senha (Firebase Auth) |
 | Console (tela principal) | `SRC/app/index.js` | Emulador para escolher o jogo, pontos do jogador, ranking e sair |
 | Jogo single-player | `SRC/app/single.js` | Partida contra a IA, escolha de cor e dificuldade |
 | Lobby multiplayer | `SRC/app/lobby.js` | Criar partida, entrar em partida aberta, listar minhas N partidas |
@@ -83,6 +84,7 @@ SRC/
 │   ├── _layout.js           # Provider de autenticação + pilha de navegação protegida
 │   ├── login.js             # Autenticação
 │   ├── register.js          # Cadastro
+│   ├── forgot.js            # Esqueci minha senha
 │   ├── index.js             # Console estilo emulador (tela principal)
 │   ├── single.js            # Jogo contra o computador
 │   ├── lobby.js             # Lobby multiplayer

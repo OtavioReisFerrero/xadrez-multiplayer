@@ -54,6 +54,9 @@ export default function LoginScreen() {
             onChangeText={setPassword}
             onSubmitEditing={handleLogin}
           />
+          <Pressable onPress={() => router.push({ pathname: '/forgot', params: { email } })} style={styles.linkBtn}>
+            <Text style={styles.linkText}>Esqueci minha senha</Text>
+          </Pressable>
           <Pressable onPress={handleLogin} disabled={loading} style={({ pressed }) => [styles.btn, styles.primary, pressed && { opacity: 0.7 }]}>
             {loading ? <ActivityIndicator color="#111" /> : <Text style={styles.primaryText}>▶ PRESS START</Text>}
           </Pressable>

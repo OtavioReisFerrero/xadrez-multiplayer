@@ -1,6 +1,7 @@
 // Traduz os códigos de erro do Firebase Auth para mensagens em português.
 const MESSAGES = {
   'auth/invalid-email': 'E-mail inválido.',
+  'auth/missing-email': 'Informe o e-mail.',
   'auth/missing-password': 'Informe a senha.',
   'auth/weak-password': 'A senha deve ter pelo menos 6 caracteres.',
   'auth/email-already-in-use': 'Este e-mail já está cadastrado.',

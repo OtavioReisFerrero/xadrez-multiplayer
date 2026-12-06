@@ -28,6 +28,7 @@ function RootStack() {
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" options={{ headerShown: false }} />
         <Stack.Screen name="register" options={{ title: 'NOVO JOGADOR', ...gameScreenOptions }} />
+        <Stack.Screen name="forgot" options={{ title: 'RECUPERAR SENHA', ...gameScreenOptions }} />
       </Stack.Protected>
       <Stack.Protected guard={!!user}>
         <Stack.Screen name="index" options={{ title: 'ARCADE GAMES', ...gameScreenOptions }} />

@@ -3,6 +3,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
+  sendPasswordResetEmail,
   updateProfile,
 } from 'firebase/auth';
 import {
@@ -41,6 +42,9 @@ export async function register(name, email, password) {
 
 export const login = (email, password) => signInWithEmailAndPassword(auth, email.trim(), password);
 export const logout = () => signOut(auth);
+
+// Envia o e-mail de redefinição de senha do Firebase Auth.
+export const resetPassword = (email) => sendPasswordResetEmail(auth, email.trim());
 
 export function subscribeProfile(uid, callback) {
   return onSnapshot(doc(db, 'users', uid), (snap) =>

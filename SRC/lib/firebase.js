@@ -28,4 +28,6 @@ function createAuth() {
 }
 
 export const auth = createAuth();
+// E-mails do Firebase Auth (ex.: redefinição de senha) em português.
+auth.languageCode = 'pt-BR';
 export const db = getFirestore(app);
