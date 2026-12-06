@@ -63,6 +63,30 @@ export async function recordAiResult(uid, result, difficulty) {
   await updateDoc(doc(db, 'users', uid), data);
 }
 
+// Pontos por vitória nos demais jogos da Central de Jogos.
+export const GAME_POINTS = {
+  quiz: 15,
+  velha: { easy: 5, normal: 15 },
+  naval: 25,
+  memoria: 15,
+  minado: { easy: 10, medium: 20, hard: 35 },
+};
+
+// Registra o resultado de qualquer jogo single-player da Central de Jogos.
+// result: 'win' | 'loss' | 'draw'; points só é somado quando result === 'win'.
+export async function recordGameResult(uid, result, points = 0) {
+  const data = {};
+  if (result === 'win') {
+    data.wins = increment(1);
+    data.score = increment(points);
+  } else if (result === 'loss') {
+    data.losses = increment(1);
+  } else {
+    data.draws = increment(1);
+  }
+  await updateDoc(doc(db, 'users', uid), data);
+}
+
 // Monta a janela do ranking: até 4 jogadores com pontuação imediatamente
 // superior, o jogador autenticado e até 4 com pontuação imediatamente inferior.
 // Quando o jogador está perto do topo ou do fim da lista, a janela é deslocada

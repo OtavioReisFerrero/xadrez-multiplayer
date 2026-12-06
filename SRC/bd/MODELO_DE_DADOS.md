@@ -15,7 +15,7 @@ Firestore
 | `name`      | string    | Nome de jogador (exibido no ranking e nas partidas)|
 | `email`     | string    | E-mail usado no login                              |
 | `score`     | number    | Pontuação total (usada no ranking)                 |
-| `wins`      | number    | Total de vitórias (IA + multiplayer)               |
+| `wins`      | number    | Total de vitórias (todos os jogos)                 |
 | `losses`    | number    | Total de derrotas                                  |
 | `draws`     | number    | Total de empates                                   |
 | `createdAt` | timestamp | Data de cadastro                                   |
@@ -30,6 +30,11 @@ A senha **não** é armazenada no Firestore: ela fica no **Firebase Authenticati
 | Vitória contra o computador — Médio      | +20    |
 | Vitória contra o computador — Difícil    | +35    |
 | Vitória contra outro jogador (multiplayer)| +25   |
+| Quiz (acertar mais perguntas que a CPU)  | +15    |
+| Jogo da Velha — Fácil / Normal           | +5 / +15 |
+| Batalha Naval                            | +25    |
+| Memória (mais pares que a CPU)           | +15    |
+| Campo Minado — Fácil / Médio / Difícil   | +10 / +20 / +35 |
 | Empate / derrota                         | 0      |
 
 ## Coleção `games`

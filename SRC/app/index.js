@@ -21,8 +21,9 @@ export default function HomeScreen() {
         </View>
       </Card>
 
+      <Button title="🎮  Central de Jogos (escolher jogo)" variant="accent" onPress={() => router.push('/games')} style={{ minHeight: 64 }} />
       <Button title="♟  Jogar contra o computador" onPress={() => router.push('/single')} />
-      <Button title="⚔  Multiplayer (contra jogadores)" variant="accent" onPress={() => router.push('/lobby')} />
+      <Button title="⚔  Multiplayer (contra jogadores)" onPress={() => router.push('/lobby')} />
       <Button title="🏆  Ranking" variant="outline" onPress={() => router.push('/ranking')} />
       <Button title="Sair" variant="danger" onPress={logout} style={{ marginTop: 24 }} />
     </ScrollView>

@@ -1,4 +1,4 @@
-# ♞ Xadrez Online — Single-player e Multiplayer com Firebase
+# 🎮 Xadrez Online + Central de Jogos — Single-player e Multiplayer com Firebase
 
 **Integrantes da dupla:**
 
@@ -27,7 +27,19 @@ uma conta, faz login e pode:
    em partidas abertas por outros usuários e pode ter **N partidas simultâneas**. Em cada partida os
    jogadores **esperam a vez do outro**; o tabuleiro é sincronizado em tempo real pelo Firestore e a
    lista "Minhas partidas" indica em quais é a sua vez. Vitória no multiplayer vale +25 pontos.
-3. **Consultar o ranking**, que mostra 9 jogadores: os **4 com pontuação imediatamente superior**,
+3. **Escolher outros jogos na Central de Jogos**, uma tela no estilo de **emulador/console retrô**
+   (controles ◀ ▶, START e botão A, além de "cartuchos" tocáveis). Todos são single-player contra o
+   computador e **dão pontos a cada vitória**:
+
+   | Jogo | Como vencer o computador | Pontos |
+   |------|--------------------------|--------|
+   | ❓ Quiz | 10 perguntas; você e a CPU respondem cada uma. Acertar mais que a CPU (que acerta ~60%) | +15 |
+   | ⭕ Jogo da Velha | Fazer 3 em linha antes da CPU (Fácil / Normal) | +5 / +15 |
+   | 🚢 Batalha Naval | Afundar os 4 navios da CPU antes dela afundar os seus (IA "caçar e mirar") | +25 |
+   | 🧠 Memória | Formar mais pares que a CPU, que tem memória imperfeita | +15 |
+   | 💣 Campo Minado | Abrir todas as casas sem minas (Fácil / Médio / Difícil) | +10 / +20 / +35 |
+
+4. **Consultar o ranking**, que mostra 9 jogadores: os **4 com pontuação imediatamente superior**,
    o **jogador autenticado** (destacado) e os **4 com pontuação imediatamente inferior**, com
    posição, nome e pontuação. Se o jogador estiver no topo ou no fim da lista, a janela é deslocada
    para continuar exibindo 9 jogadores.
@@ -46,6 +58,12 @@ afogamento, empate por repetição/material insuficiente/50 lances). A promoçã
 | Lobby multiplayer | `SRC/app/lobby.js` | Criar partida, entrar em partida aberta, listar minhas N partidas |
 | Partida multiplayer | `SRC/app/match/[id].js` | Tabuleiro em tempo real, turnos, desistência |
 | Ranking | `SRC/app/ranking.js` | 4 acima + jogador atual + 4 abaixo |
+| Central de Jogos | `SRC/app/games/index.js` | Seleção de jogo estilo emulador |
+| Quiz | `SRC/app/games/quiz.js` | Perguntas contra a CPU |
+| Jogo da Velha | `SRC/app/games/velha.js` | X contra O |
+| Batalha Naval | `SRC/app/games/naval.js` | Frotas 8x8 contra a CPU |
+| Memória | `SRC/app/games/memoria.js` | Pares contra a CPU |
+| Campo Minado | `SRC/app/games/minado.js` | 3 tamanhos de campo |
 
 ## Ferramentas e tecnologias
 
@@ -69,10 +87,14 @@ SRC/
 │   ├── single.js            # Jogo contra o computador
 │   ├── lobby.js             # Lobby multiplayer
 │   ├── match/[id].js        # Partida multiplayer
-│   └── ranking.js           # Ranking
+│   ├── ranking.js           # Ranking
+│   └── games/               # Central de Jogos
+│       ├── index.js         # Seleção estilo emulador
+│       ├── quiz.js · velha.js · naval.js · memoria.js · minado.js
 ├── components/              # Componentes visuais reutilizáveis
 │   ├── ChessBoard.js        # Tabuleiro interativo (seleção, lances legais, xeque, último lance)
-│   └── ui.js                # Botão, campo de texto, card e paleta de cores
+│   ├── ui.js                # Botão, campo de texto, card e paleta de cores
+│   └── arcade.js            # Tema retrô: placar, botões, seletor de nível, faixa de resultado
 ├── lib/                     # Regras de negócio e acesso a dados
 │   ├── firebase.js          # Inicialização do Firebase (Auth + Firestore)
 │   ├── firebaseConfig.json  # Credenciais do projeto Firebase
@@ -80,6 +102,9 @@ SRC/
 │   ├── userService.js       # Cadastro, login, pontuação e consulta do ranking
 │   ├── gameService.js       # Partidas multiplayer (criar, entrar, jogar, desistir, placar)
 │   ├── chessAI.js           # IA (Minimax + alfa-beta)
+│   ├── games.js             # Catálogo de jogos da Central
+│   ├── quizQuestions.js     # Banco de 40 perguntas do Quiz
+│   ├── useGameResult.js     # Hook que grava vitória/derrota/empate e pontos uma única vez
 │   └── errors.js            # Mensagens de erro em português
 └── bd/                      # Projeto do banco de dados (modelo, regras, exportação)
 ```

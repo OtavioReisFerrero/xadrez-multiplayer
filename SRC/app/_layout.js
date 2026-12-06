@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ActivityIndicator, View } from 'react-native';
 import { AuthProvider, useAuth } from '../lib/AuthContext';
 import { colors } from '../components/ui';
+import { gameScreenOptions } from '../components/arcade';
 
 function RootStack() {
   const { user, loading } = useAuth();
@@ -34,6 +35,12 @@ function RootStack() {
         <Stack.Screen name="lobby" options={{ title: 'Multiplayer' }} />
         <Stack.Screen name="match/[id]" options={{ title: 'Partida' }} />
         <Stack.Screen name="ranking" options={{ title: 'Ranking' }} />
+        <Stack.Screen name="games/index" options={{ title: 'Central de Jogos', ...gameScreenOptions }} />
+        <Stack.Screen name="games/quiz" options={{ title: 'Quiz', ...gameScreenOptions }} />
+        <Stack.Screen name="games/velha" options={{ title: 'Jogo da Velha', ...gameScreenOptions }} />
+        <Stack.Screen name="games/naval" options={{ title: 'Batalha Naval', ...gameScreenOptions }} />
+        <Stack.Screen name="games/memoria" options={{ title: 'Memória', ...gameScreenOptions }} />
+        <Stack.Screen name="games/minado" options={{ title: 'Campo Minado', ...gameScreenOptions }} />
       </Stack.Protected>
     </Stack>
   );
