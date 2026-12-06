@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Xadrez Online",
+    "name": "Arcade Games",
     "slug": "xadrez-multiplayer",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true
     },

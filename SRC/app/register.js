@@ -1,9 +1,10 @@
 // Tela de cadastro: apenas nome (exibido no ranking/partidas), e-mail e senha.
 import { useState } from 'react';
-import { ScrollView, Text, StyleSheet, Alert } from 'react-native';
-import { Button, Input, colors } from '../components/ui';
+import { View, ScrollView, Text, Alert, TextInput, Pressable, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
+import { arcade } from '../components/arcade';
 import { register } from '../lib/userService';
 import { friendlyError } from '../lib/errors';
+import { authStyles as styles } from '../components/authStyles';
 
 export default function RegisterScreen() {
   const [name, setName] = useState('');
@@ -18,29 +19,35 @@ export default function RegisterScreen() {
     if (password !== confirm) return Alert.alert('Atenção', 'As senhas não conferem.');
     setLoading(true);
     try {
-      await register(name, email, password); // o layout redireciona para a home
+      await register(name, email, password); // o layout leva para o console de jogos
     } catch (e) {
       Alert.alert('Não foi possível cadastrar', friendlyError(e));
       setLoading(false);
     }
   }
 
+  const field = (label, props) => (
+    <>
+      <Text style={styles.label}>{label}</Text>
+      <TextInput style={styles.input} placeholderTextColor={arcade.muted} {...props} />
+    </>
+  );
+
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-      <Text style={styles.label}>Nome de jogador</Text>
-      <Input placeholder="Como você aparecerá no ranking" value={name} onChangeText={setName} maxLength={24} />
-      <Text style={styles.label}>E-mail</Text>
-      <Input placeholder="voce@email.com" autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} />
-      <Text style={styles.label}>Senha</Text>
-      <Input placeholder="Mínimo 6 caracteres" secureTextEntry value={password} onChangeText={setPassword} />
-      <Text style={styles.label}>Confirmar senha</Text>
-      <Input placeholder="Repita a senha" secureTextEntry value={confirm} onChangeText={setConfirm} />
-      <Button title="Cadastrar" onPress={handleRegister} loading={loading} style={{ marginTop: 20 }} />
-    </ScrollView>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: arcade.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <ScrollView contentContainerStyle={[styles.container, { justifyContent: 'flex-start' }]} keyboardShouldPersistTaps="handled">
+        <Text style={[styles.title, { fontSize: 24, marginBottom: 6 }]}>CRIAR JOGADOR</Text>
+        <Text style={[styles.subtitle, { marginBottom: 18 }]}>Seu nome aparecerá no ranking e nas partidas.</Text>
+        <View style={styles.form}>
+          {field('NOME DE JOGADOR', { placeholder: 'Ex.: Rainha Veloz', value: name, onChangeText: setName, maxLength: 24 })}
+          {field('E-MAIL', { placeholder: 'voce@email.com', autoCapitalize: 'none', keyboardType: 'email-address', value: email, onChangeText: setEmail })}
+          {field('SENHA', { placeholder: 'Mínimo 6 caracteres', secureTextEntry: true, value: password, onChangeText: setPassword })}
+          {field('CONFIRMAR SENHA', { placeholder: 'Repita a senha', secureTextEntry: true, value: confirm, onChangeText: setConfirm })}
+          <Pressable onPress={handleRegister} disabled={loading} style={({ pressed }) => [styles.btn, styles.primary, pressed && { opacity: 0.7 }]}>
+            {loading ? <ActivityIndicator color="#111" /> : <Text style={styles.primaryText}>✔ CADASTRAR</Text>}
+          </Pressable>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { padding: 24, gap: 6 },
-  label: { fontWeight: '700', color: colors.text, marginTop: 10 },
-});

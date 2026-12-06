@@ -2,7 +2,7 @@
 import { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, FlatList, ActivityIndicator, RefreshControl } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { colors } from '../components/ui';
+import { arcade } from '../components/arcade';
 import { useAuth } from '../lib/AuthContext';
 import { getRankingWindow } from '../lib/userService';
 
@@ -27,7 +27,7 @@ export default function RankingScreen() {
     }, [load])
   );
 
-  if (!data && !error) return <ActivityIndicator style={{ marginTop: 40 }} size="large" color={colors.primary} />;
+  if (!data && !error) return <ActivityIndicator style={{ marginTop: 40 }} size="large" color={arcade.neon} />;
 
   return (
     <View style={styles.container}>
@@ -77,24 +77,24 @@ export default function RankingScreen() {
 const medal = (p) => ({ 1: '🥇', 2: '🥈', 3: '🥉' })[p] ?? `${p}º`;
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16 },
-  summary: { textAlign: 'center', fontSize: 15, color: colors.text, marginBottom: 14 },
-  bold: { fontWeight: '800', color: colors.primary },
-  error: { color: colors.danger, textAlign: 'center', marginBottom: 10 },
-  header: { backgroundColor: colors.primary, borderTopLeftRadius: 10, borderTopRightRadius: 10 },
-  headerText: { color: '#fff', fontWeight: '800' },
+  container: { flex: 1, padding: 16, backgroundColor: arcade.bg },
+  summary: { textAlign: 'center', fontSize: 15, color: arcade.text, marginBottom: 14 },
+  bold: { fontWeight: '900', color: arcade.neon },
+  error: { color: arcade.red, textAlign: 'center', marginBottom: 10 },
+  header: { backgroundColor: arcade.panel2, borderTopLeftRadius: 10, borderTopRightRadius: 10 },
+  headerText: { color: arcade.yellow, fontWeight: '900', fontFamily: arcade.mono },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 14,
     paddingHorizontal: 12,
-    backgroundColor: '#fff',
+    backgroundColor: arcade.panel,
     borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    borderBottomColor: arcade.panel2,
   },
-  meRow: { backgroundColor: colors.accent },
-  meText: { fontWeight: '800', color: colors.text },
-  pos: { width: 50, fontSize: 16, color: colors.text },
-  name: { flex: 1, fontSize: 16, color: colors.text },
-  score: { width: 70, textAlign: 'right', fontSize: 16, fontWeight: '700', color: colors.text },
+  meRow: { backgroundColor: arcade.neon },
+  meText: { fontWeight: '900', color: '#111' },
+  pos: { width: 50, fontSize: 16, color: arcade.text, fontFamily: arcade.mono },
+  name: { flex: 1, fontSize: 16, color: arcade.text },
+  score: { width: 70, textAlign: 'right', fontSize: 16, fontWeight: '900', color: arcade.text, fontFamily: arcade.mono },
 });

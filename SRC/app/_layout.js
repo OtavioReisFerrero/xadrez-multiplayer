@@ -11,8 +11,8 @@ function RootStack() {
   const { user, loading } = useAuth();
   if (loading) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', backgroundColor: colors.bg }}>
-        <ActivityIndicator size="large" color={colors.primary} />
+      <View style={{ flex: 1, justifyContent: 'center', backgroundColor: '#12121C' }}>
+        <ActivityIndicator size="large" color="#39FF88" />
       </View>
     );
   }
@@ -27,15 +27,14 @@ function RootStack() {
     >
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" options={{ headerShown: false }} />
-        <Stack.Screen name="register" options={{ title: 'Criar conta' }} />
+        <Stack.Screen name="register" options={{ title: 'NOVO JOGADOR', ...gameScreenOptions }} />
       </Stack.Protected>
       <Stack.Protected guard={!!user}>
-        <Stack.Screen name="index" options={{ title: 'Xadrez Online' }} />
+        <Stack.Screen name="index" options={{ title: 'ARCADE GAMES', ...gameScreenOptions }} />
         <Stack.Screen name="single" options={{ title: 'Contra o computador' }} />
         <Stack.Screen name="lobby" options={{ title: 'Multiplayer' }} />
         <Stack.Screen name="match/[id]" options={{ title: 'Partida' }} />
-        <Stack.Screen name="ranking" options={{ title: 'Ranking' }} />
-        <Stack.Screen name="games/index" options={{ title: 'Central de Jogos', ...gameScreenOptions }} />
+        <Stack.Screen name="ranking" options={{ title: 'Ranking', ...gameScreenOptions }} />
         <Stack.Screen name="games/quiz" options={{ title: 'Quiz', ...gameScreenOptions }} />
         <Stack.Screen name="games/velha" options={{ title: 'Jogo da Velha', ...gameScreenOptions }} />
         <Stack.Screen name="games/naval" options={{ title: 'Batalha Naval', ...gameScreenOptions }} />

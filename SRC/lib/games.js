@@ -3,7 +3,7 @@ export const GAMES = [
   {
     key: 'xadrez',
     title: 'Xadrez',
-    emoji: '♞',
+    emoji: '♟️',
     color: '#2E7D5B',
     route: '/single',
     desc: 'Enfrente a IA em 3 níveis',

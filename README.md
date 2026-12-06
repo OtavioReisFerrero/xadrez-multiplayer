@@ -1,4 +1,4 @@
-# 🎮 Xadrez Online + Central de Jogos — Single-player e Multiplayer com Firebase
+# 🎮 Arcade Games — Xadrez multiplayer + 5 jogos single-player com Firebase
 
 **Integrantes da dupla:**
 
@@ -18,8 +18,9 @@
 
 ## Descrição do projeto
 
-Aplicativo mobile de **xadrez** desenvolvido com **React Native (Expo)** e **Firebase**. O usuário cria
-uma conta, faz login e pode:
+Aplicativo mobile de jogos desenvolvido com **React Native (Expo)** e **Firebase**. O usuário cria
+uma conta e faz login; em seguida a **tela principal é um console no estilo de emulador**, onde ele
+escolhe qual jogo quer jogar. Ele pode:
 
 1. **Jogar contra o computador (single-player)** em três níveis de dificuldade. A cada vitória o
    jogador **ganha pontos** (Fácil +10, Médio +20, Difícil +35).
@@ -27,8 +28,8 @@ uma conta, faz login e pode:
    em partidas abertas por outros usuários e pode ter **N partidas simultâneas**. Em cada partida os
    jogadores **esperam a vez do outro**; o tabuleiro é sincronizado em tempo real pelo Firestore e a
    lista "Minhas partidas" indica em quais é a sua vez. Vitória no multiplayer vale +25 pontos.
-3. **Escolher outros jogos na Central de Jogos**, uma tela no estilo de **emulador/console retrô**
-   (controles ◀ ▶, START e botão A, além de "cartuchos" tocáveis). Todos são single-player contra o
+3. **Escolher outros jogos no console** (tela principal no estilo de **emulador retrô**, com
+   controles ◀ ▶, START e botão A, além de "cartuchos" tocáveis). Todos são single-player contra o
    computador e **dão pontos a cada vitória**:
 
    | Jogo | Como vencer o computador | Pontos |
@@ -53,12 +54,11 @@ afogamento, empate por repetição/material insuficiente/50 lances). A promoçã
 |------|---------|--------|
 | Autenticação | `SRC/app/login.js` | Login com e-mail e senha (Firebase Auth) |
 | Cadastro | `SRC/app/register.js` | Nome de jogador, e-mail e senha (apenas os campos necessários) |
-| Início | `SRC/app/index.js` | Estatísticas do jogador e menu |
+| Console (tela principal) | `SRC/app/index.js` | Emulador para escolher o jogo, pontos do jogador, ranking e sair |
 | Jogo single-player | `SRC/app/single.js` | Partida contra a IA, escolha de cor e dificuldade |
 | Lobby multiplayer | `SRC/app/lobby.js` | Criar partida, entrar em partida aberta, listar minhas N partidas |
 | Partida multiplayer | `SRC/app/match/[id].js` | Tabuleiro em tempo real, turnos, desistência |
 | Ranking | `SRC/app/ranking.js` | 4 acima + jogador atual + 4 abaixo |
-| Central de Jogos | `SRC/app/games/index.js` | Seleção de jogo estilo emulador |
 | Quiz | `SRC/app/games/quiz.js` | Perguntas contra a CPU |
 | Jogo da Velha | `SRC/app/games/velha.js` | X contra O |
 | Batalha Naval | `SRC/app/games/naval.js` | Frotas 8x8 contra a CPU |
@@ -83,17 +83,17 @@ SRC/
 │   ├── _layout.js           # Provider de autenticação + pilha de navegação protegida
 │   ├── login.js             # Autenticação
 │   ├── register.js          # Cadastro
-│   ├── index.js             # Menu inicial
+│   ├── index.js             # Console estilo emulador (tela principal)
 │   ├── single.js            # Jogo contra o computador
 │   ├── lobby.js             # Lobby multiplayer
 │   ├── match/[id].js        # Partida multiplayer
 │   ├── ranking.js           # Ranking
-│   └── games/               # Central de Jogos
-│       ├── index.js         # Seleção estilo emulador
+│   └── games/               # Jogos single-player
 │       ├── quiz.js · velha.js · naval.js · memoria.js · minado.js
 ├── components/              # Componentes visuais reutilizáveis
 │   ├── ChessBoard.js        # Tabuleiro interativo (seleção, lances legais, xeque, último lance)
 │   ├── ui.js                # Botão, campo de texto, card e paleta de cores
+│   ├── authStyles.js        # Estilos das telas de login e cadastro
 │   └── arcade.js            # Tema retrô: placar, botões, seletor de nível, faixa de resultado
 ├── lib/                     # Regras de negócio e acesso a dados
 │   ├── firebase.js          # Inicialização do Firebase (Auth + Firestore)
